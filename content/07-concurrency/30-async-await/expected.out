@@ -1,0 +1,4 @@
+awaited: Hello, user_7!
+caught rejection: invalid user id: -1
+fallback user: guest
+chained: member:user_42

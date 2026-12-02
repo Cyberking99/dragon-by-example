@@ -1,0 +1,5 @@
+sum()           = 0
+sum(10, 20, 30) = 60
+sum(1..5)       = 15
+[INFO] Server started on port 8080
+[WARN] Cache miss for key user:42 — falling back to disk

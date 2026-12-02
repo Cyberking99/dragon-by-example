@@ -1,0 +1,24 @@
+func main() {
+    items = ["rust", "go", "zig"]
+    items.push("dragon")
+    items.insert(1, "c")
+    showln("after push/insert:", items, "| len:", items.length)
+
+    removed = items.remove_at(1)
+    popped = items.pop()
+    showln("removed:", removed, "| popped:", popped, "| now:", items)
+
+    // Non-mutating slice & join
+    showln("slice(0, 2):", items.slice(0, 2))
+    showln("joined:     ", items.join(" -> "))
+    showln("has 'rust'? ", items.contains("rust"))
+
+    // In-place sort and reverse
+    nums = [42, 7, 19, 3, 25]
+    nums.sort()
+    showln("sorted:  ", nums)
+    nums.reverse()
+    showln("reversed:", nums)
+}
+
+main()

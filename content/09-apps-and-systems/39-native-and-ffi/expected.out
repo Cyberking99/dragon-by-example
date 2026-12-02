@@ -1,0 +1,3 @@
+sizeof(Vec2): 8 bytes
+Vec2 fields: 3.5 4.25
+mem header tag: DGN | int@4: 2026

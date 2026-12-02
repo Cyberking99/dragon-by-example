@@ -1,0 +1,12 @@
+Ada Lovelace (1815) — Mathematician
+has role? True | length: 5
+missing fallback: none
+entries:
+  born: 1815
+  language: Analytical Engine
+  name: Ada Lovelace
+  role: Mathematician
+  verified: True
+count[dragon] = 3
+count[rust] = 2
+count[zig] = 1

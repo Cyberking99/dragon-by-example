@@ -1,0 +1,23 @@
+func sum_all(...numbers) {
+    total = 0
+    for n in numbers {
+        total += n
+    }
+    return total
+}
+
+func log_line(level, ...parts) {
+    joined = parts.map((p) => str(p)).join(" ")
+    showln(`[${level.upper()}] ${joined}`)
+}
+
+func main() {
+    showln("sum()           =", sum_all())
+    showln("sum(10, 20, 30) =", sum_all(10, 20, 30))
+    showln("sum(1..5)       =", sum_all(1, 2, 3, 4, 5))
+
+    log_line("info", "Server started on port", 8080)
+    log_line("warn", "Cache miss for key", "user:42", "— falling back to disk")
+}
+
+main()

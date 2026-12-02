@@ -1,0 +1,30 @@
+async func fetch_user(id) {
+    if id <= 0 {
+        raise `invalid user id: ${id}`
+    }
+    return { id: id, name: `user_${id}` }
+}
+
+async func load_greeting(id) {
+    user = await fetch_user(id)
+    return `Hello, ${user.name}!`
+}
+
+async func main() {
+    // Unwrap an async result with await
+    msg = await load_greeting(7)
+    showln("awaited:", msg)
+
+    // Handle rejected promises cleanly with .catch()
+    recovered = await fetch_user(-1).catch(func(err) {
+        showln("caught rejection:", err)
+        return { id: 0, name: "guest" }
+    })
+    showln("fallback user:", recovered.name)
+
+    // Chain transformations with .then()
+    label = await fetch_user(42).then((u) => `member:${u.name}`)
+    showln("chained:", label)
+}
+
+await main()

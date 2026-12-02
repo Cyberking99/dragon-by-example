@@ -1,0 +1,23 @@
+func main() {
+    // Validate an email-like pattern
+    email_re = regex(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
+    showln("valid email:  ", email_re.test("ada@dragon-lang.org"))
+    showln("invalid email:", email_re.test("not-an-email"))
+
+    // Extract all numbers with find_all()
+    num_re = regex(r"\d+")
+    log = "Built 4 targets in 12 seconds with 0 warnings"
+    showln("first match:", num_re.match(log))
+    showln("all numbers:", num_re.find_all(log))
+
+    // Capture groups from a semantic version tag
+    semver = regex(r"v(\d+)\.(\d+)\.(\d+)")
+    showln("semver groups:", semver.groups("Release v1.0.8 ready"))
+
+    // Redact sensitive tokens with replace()
+    token_re = regex(r"tok_[a-zA-Z0-9]+")
+    cleaned = token_re.replace("auth=tok_abc123xyz&ok=1", "tok_***")
+    showln("redacted:", cleaned)
+}
+
+main()

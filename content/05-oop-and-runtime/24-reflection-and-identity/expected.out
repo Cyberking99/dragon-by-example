@@ -1,0 +1,7 @@
+class_name(b1): Button
+is_a Button:    True
+is_a Widget:    True
+has tooltip before: False
+has tooltip after:  True -> Save current document
+same(b1, alias): True
+same(b1, b2):    False

@@ -1,0 +1,11 @@
+doubled: [2, 4, 6, 8, 10, 12]
+evens:   [2, 4, 6]
+product: 720 | sum: 21
+first/last: 1 / 6
+first > 4: 5
+any > 5:   True
+all > 0:   True
+unique: [3, 1, 2]
+flat:   [1, 2, 3, 4, 5]
+zip:    [[a, 10], [b, 20], [c, 30]]
+by score: Sam(74), Kai(88), Ada(97)

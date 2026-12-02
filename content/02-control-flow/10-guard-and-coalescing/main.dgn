@@ -1,0 +1,34 @@
+eval_count = 0
+
+func compute_default(label, value) {
+    eval_count += 1
+    showln(`  [computed ${label}]`)
+    return value
+}
+
+func validate_username(raw) {
+    if raw == null { return "error: missing username" }
+    name = raw.trim()
+    if name.length < 3 { return "error: too short" }
+    if name.contains(" ") { return "error: spaces not allowed" }
+    return `ok: @${name.lower()}`
+}
+
+func main() {
+    // `??` skips the right side completely when left is non-null
+    port = 8080 ?? compute_default("port", 3000)
+    host = null ?? compute_default("host", "127.0.0.1")
+    showln(`binding ${host}:${port} (defaults computed: ${eval_count})`)
+
+    // `or` returns the left value immediately if truthy
+    eval_count = 0
+    fast = True or compute_default("unused", False)
+    showln(`fast=${fast} (calls=${eval_count})`)
+
+    // Guard clauses keep validation flat
+    for input in [null, "  hi ", "ada lovelace", "  DragonDev  "] {
+        showln(format("{:<15} => {}", str(input), validate_username(input)))
+    }
+}
+
+main()

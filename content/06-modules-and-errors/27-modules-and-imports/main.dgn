@@ -1,0 +1,12 @@
+// Import a local file under an alias, plus a built-in stdlib module
+import "utils" as u
+import math
+
+func main() {
+    showln(u.banner("Dragon Modules"))
+    showln("double(21)  =", u.double_num(21))
+    showln("sqrt(256)   =", math.sqrt(256))
+    showln("APP_VERSION =", u.APP_VERSION)
+}
+
+main()

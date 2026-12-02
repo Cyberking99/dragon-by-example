@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "title": "Dragon Counter",
+  "canPop": false,
+  "hasBack": false,
+  "root": {
+    "type": "page",
+    "content": {
+      "type": "scaffold",
+      "appBar": { "type": "appBar", "title": { "type": "text", "text": "Dragon Counter" } },
+      "body": "... Col([Text('Button taps:'), Text('0', size: 48), Row([Button('Add'), Button('Reset')])]) ..."
+    }
+  }
+}

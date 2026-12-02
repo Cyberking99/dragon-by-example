@@ -1,0 +1,32 @@
+class BankAccount {
+    func init(owner, balance = 0.0) {
+        this.owner = owner
+        this.balance = balance
+        this.history = []
+    }
+
+    func deposit(amount) {
+        this.balance += amount
+        this.history.push(`+${amount}`)
+    }
+
+    func summary() {
+        return format("{} -> ${:.2f} ({} tx)", this.owner, this.balance, len(this.history))
+    }
+}
+
+func main() {
+    // Both `new BankAccount(...)` and `BankAccount(...)` construct instances
+    acct = new BankAccount("Ada", 100.0)
+    acct.deposit(45.5)
+    acct.deposit(12.25)
+
+    savings = BankAccount(owner: "Grace", balance: 250.0)
+    savings.deposit(50.0)
+
+    showln(acct.summary())
+    showln(savings.summary())
+    showln("history:", acct.history.join(", "))
+}
+
+main()

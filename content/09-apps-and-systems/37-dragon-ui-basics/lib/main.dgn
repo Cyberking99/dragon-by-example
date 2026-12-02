@@ -1,0 +1,33 @@
+import "dragon/ui" as *
+
+class Counter extends Component {
+    func state() {
+        return { count: 0 }
+    }
+
+    func build(ctx, s) {
+        add = func() { ctx.set({ count: s.count + 1 }) }
+        reset = func() { ctx.set({ count: 0 }) }
+
+        return Screen(
+            topBar: TopBar(title: Text("Dragon Counter")),
+            body: Col([
+                Text("Button taps:"),
+                Text(str(s.count), size: 48, bold: True),
+                Row([
+                    Button("Add", onTap: add, icon: Icons.add),
+                    Button("Reset", onTap: reset, kind: "line")
+                ], gap: 12, main: "center")
+            ], gap: 16, main: "center").centered(),
+            actionButton: ActionButton(onTap: add, child: Icon(Icons.add))
+        )
+    }
+}
+
+func main() {
+    runApp(App(
+        title: "Dragon Counter",
+        theme: ThemeSpec(primarySwatch: Colors.teal),
+        home: Counter()
+    ))
+}

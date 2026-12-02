@@ -1,0 +1,7 @@
+  [computed host]
+binding 127.0.0.1:8080 (defaults computed: 1)
+fast=True (calls=0)
+null            => error: missing username
+  hi            => error: too short
+ada lovelace    => error: spaces not allowed
+  DragonDev     => ok: @dragondev

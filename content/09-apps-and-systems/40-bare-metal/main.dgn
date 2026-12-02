@@ -1,0 +1,44 @@
+import hw
+import task
+
+func fib(n) {
+    if n < 2 { return n }
+    return fib(n - 1) + fib(n - 2)
+}
+
+func bg_job(n) {
+    r = fib(n)
+    showln(`[job] fib(${n}) = ${r}`)
+}
+
+func handle_cmd(line) {
+    parts = line.split(" ")
+    cmd = parts[0]
+    if cmd == "help" {
+        showln("commands: help | uptime | fib <n> | bg <n> | ps | halt")
+    } elif cmd == "uptime" {
+        showln(`${hw.millis()} ms since boot`)
+    } elif cmd == "fib" {
+        showln(str(fib(parse_int(parts[1]))))
+    } elif cmd == "bg" {
+        id = task.spawn(bg_job, parse_int(parts[1]))
+        showln(`started task #${id}`)
+    } elif cmd == "ps" {
+        showln(`${task.count()} active task(s)`)
+    } elif cmd == "halt" {
+        showln("halting CPU...")
+        exit(0)
+    } else {
+        showln(`unknown command: ${cmd}`)
+    }
+}
+
+func main() {
+    showln("Dragon bare-metal shell (RISC-V 64 / x86-64 / AArch64)")
+    while True {
+        line = readln("dragon> ")
+        handle_cmd(line.trim())
+    }
+}
+
+main()

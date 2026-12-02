@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "title": "Dragon Scratchpad",
+  "canPop": false,
+  "hasBack": false,
+  "root": {
+    "type": "page",
+    "content": {
+      "type": "scaffold",
+      "appBar": { "type": "appBar", "title": { "type": "text", "text": "Dragon Scratchpad" } },
+      "body": "... Row([Grow(Input), VRule, Grow(Scroll(Live Preview))]) ..."
+    }
+  }
+}

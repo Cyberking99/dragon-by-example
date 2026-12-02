@@ -1,0 +1,6 @@
+initial bytes len: 6 | text: Dragon
+after push len:    7 | text: Dragon!
+from list:         HI
+base64 encoded:    RHJhZ29uIHYyOiBmYXN0ICYgZXhwcmVzc2l2ZQ==
+base64 decoded:    Dragon v2: fast & expressive
+round-trip match:  True

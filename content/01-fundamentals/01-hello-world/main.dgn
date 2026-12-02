@@ -1,0 +1,19 @@
+// Single-line comments start with two slashes.
+/*
+   Multi-line comments can span
+   as many lines as you need.
+*/
+
+func main() {
+    // showln prints values separated by a space, ending with a newline.
+    showln("Hello, Dragon!")
+    showln("Year:", 2026, "| Ready:", True)
+
+    // show prints without adding a newline.
+    show("Building ")
+    show("with ")
+    showln("Dragon.")
+}
+
+// Call main() to run the entry point.
+main()

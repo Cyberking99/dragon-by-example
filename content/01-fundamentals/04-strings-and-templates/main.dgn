@@ -1,0 +1,32 @@
+func main() {
+    name = "Dragon"
+    year = 2026
+
+    // Template strings evaluate expressions inside ${...}
+    showln(`Hello from ${name} (${year - 2020} years strong)!`)
+
+    // Raw strings keep backslashes verbatim
+    pattern = r"\d{4}-\d{2}-\d{2}"
+    showln("raw pattern:", pattern)
+
+    // format() supports float precision and padding
+    pi = 3.14159265
+    showln(format("pi = {:.3f}", pi))
+    showln(format("right: [{:>8}] | left: [{:<8}]", 42, "ok"))
+
+    // Rich built-in string methods
+    raw = "   dragon-lang by example   "
+    clean = raw.trim()
+    showln("trim:       ", clean)
+    showln("upper:      ", clean.upper())
+    showln("replace:    ", clean.replace("dragon-lang", "Dragon"))
+    showln("starts_with:", clean.starts_with("dragon"))
+    showln("ends_with:  ", clean.ends_with("example"))
+    showln("contains:   ", clean.contains("by"))
+    showln("index_of:   ", clean.index_of("by"))
+    showln("substring:  ", clean.substring(0, 6))
+    showln("words:      ", clean.split(" "))
+    showln("length:     ", clean.length)
+}
+
+main()

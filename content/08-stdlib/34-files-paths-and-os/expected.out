@@ -1,0 +1,8 @@
+joined: notes/todo.md
+parts: dir=notes base=todo.md ext=.md
+exists after write: True
+line 1: Hello Dragon
+line 2: Second line
+exists after delete: False
+env DRAGON_DEMO: enabled
+host: unix / x86_64

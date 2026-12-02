@@ -1,0 +1,7 @@
+{
+  "name": "counter_demo",
+  "package": "com.example.counter_demo",
+  "platforms": ["android", "ios", "windows", "linux"],
+  "runtime": "app",
+  "main": "lib/main.dgn"
+}

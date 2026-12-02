@@ -1,0 +1,32 @@
+class Widget {
+    func init(label) {
+        this.label = label
+    }
+}
+
+class Button extends Widget {
+    func init(label) {
+        super.init(label)
+    }
+}
+
+func main() {
+    b1 = Button("Save")
+    b2 = Button("Save")
+    alias = b1
+
+    showln("class_name(b1):", class_name(b1))
+    showln("is_a Button:   ", is_a(b1, Button))
+    showln("is_a Widget:   ", is_a(b1, Widget))
+
+    // Dynamic attributes
+    showln("has tooltip before:", has_attr(b1, "tooltip"))
+    set_attr(b1, "tooltip", "Save current document")
+    showln("has tooltip after: ", has_attr(b1, "tooltip"), "->", b1.tooltip)
+
+    // Reference identity vs distinct objects
+    showln("same(b1, alias):", same(b1, alias))
+    showln("same(b1, b2):   ", same(b1, b2))
+}
+
+main()

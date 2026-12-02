@@ -1,0 +1,23 @@
+// Constants cannot be reassigned after declaration.
+const LANGUAGE = "Dragon"
+const MAX_RETRIES = 3
+
+func main() {
+    // Plain assignment binds a mutable variable.
+    version = 1
+    showln(LANGUAGE, "v" + str(version))
+
+    // Variables can be updated or rebound to a different type.
+    version = 2.0
+    showln("upgraded:", version)
+
+    // Optional `var` keyword works the same way.
+    var status = "draft"
+    status = "published"
+    showln("status:", status, "| max retries:", MAX_RETRIES)
+
+    // Attempting `MAX_RETRIES = 10` aborts immediately with:
+    // Error: Cannot reassign constant 'MAX_RETRIES'
+}
+
+main()

@@ -1,0 +1,34 @@
+class Node {
+    func init(name) {
+        this.name = name
+        this.peer = null
+    }
+}
+
+func build_temporary_cycles(rounds) {
+    i = 0
+    while i < rounds {
+        a = Node(`A${i}`)
+        b = Node(`B${i}`)
+        // Create a mutual reference cycle: a <-> b
+        a.peer = b
+        b.peer = a
+        i += 1
+    }
+}
+
+func main() {
+    // Keep one reachable root alive across GC
+    keeper = Node("root")
+    keeper.peer = Node("child")
+
+    // Allocate unreachable cyclic graphs and collect them
+    build_temporary_cycles(200)
+    gc()
+
+    // Live roots remain completely intact after collection
+    showln("alive root:", keeper.name, "->", keeper.peer.name)
+    showln("gc cycle completed cleanly")
+}
+
+main()

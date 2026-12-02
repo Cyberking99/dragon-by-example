@@ -1,0 +1,6 @@
+json app:     DragonMark
+json targets: linux, windows, android, ios
+json stable:  True
+xml root: catalog | books: 2
+  [b1] Dragon Guide
+  [b2] Systems in Dragon

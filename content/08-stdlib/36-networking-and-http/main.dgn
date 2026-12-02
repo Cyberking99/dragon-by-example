@@ -1,0 +1,31 @@
+import net
+import time
+
+func handle(req, res) {
+    if req.method == "GET" and req.path == "/hello" {
+        res.send("Hello from Dragon HTTP!", 200, { "Content-Type": "text/plain" })
+    } elif req.method == "POST" and req.path == "/echo" {
+        res.send("echo:" + req.body, 201, { "Content-Type": "text/plain" })
+    } else {
+        res.send("not found", 404)
+    }
+}
+
+async func main() {
+    port = 18923
+    net.start_http_server(port, handle)
+    time.sleep_ms(120)
+
+    // net.http_get and net.http_post return Promises — unwrap with await
+    r1 = await net.http_get(`http://127.0.0.1:${port}/hello`)
+    showln("GET /hello status:", r1.status)
+    showln("GET /hello body:", r1.body)
+
+    r2 = await net.http_post(`http://127.0.0.1:${port}/echo`, "ping-dragon")
+    showln("POST /echo status:", r2.status)
+    showln("POST /echo body:", r2.body)
+
+    exit(0)
+}
+
+await main()

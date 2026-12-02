@@ -1,0 +1,8 @@
+sqrt(144) = 12
+pow(2, 10) = 1024
+floor/ceil/round: 4 5 5
+range(0, 5) = [0, 1, 2, 3, 4]
+PI = 3.14159
+unix seconds: 1796236497
+date_now: 2026-12-02 19:34:57 (year 2026)
+elapsed ms: 15

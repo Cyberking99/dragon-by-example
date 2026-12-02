@@ -1,0 +1,23 @@
+func main() {
+    n = 42
+    pi = 3.14159
+    lang = "Dragon"
+    active = True
+    empty = null
+
+    showln("types:", typeof(n), typeof(pi), typeof(lang), typeof(active), typeof(empty))
+
+    // Explicit conversions between strings and numbers
+    showln("int(\"128\") =", int("128"))
+    showln("int(9.9) =", int(9.9))
+    showln("float(\"2.5\") =", float("2.5"))
+    showln("str(42) + \"!\" =", str(42) + "!")
+    showln("parse_int(\"007\") =", parse_int("007"))
+    showln("parse_float(\"6.28\") =", parse_float("6.28"))
+
+    // Character code points with ord() and chr()
+    code = ord("A")
+    showln("ord('A') =", code, "| chr(code + 2) =", chr(code + 2))
+}
+
+main()

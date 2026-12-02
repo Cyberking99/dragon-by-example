@@ -1,0 +1,32 @@
+func make_counter(start = 0, step = 1) {
+    count = start
+    return func() {
+        current = count
+        count += step
+        return current
+    }
+}
+
+func make_adder(offset) {
+    return (x) => x + offset
+}
+
+func main() {
+    // Arrow lambdas
+    square = (x) => x * x
+    hypotenuse_sq = (a, b) => a * a + b * b
+    showln("square(7) =", square(7))
+    showln("3^2 + 4^2 =", hypotenuse_sq(3, 4))
+
+    // Closures preserve private state across calls
+    next_id = make_counter(100, 1)
+    by_tens = make_counter(0, 10)
+    showln("ids: ", next_id(), next_id(), next_id())
+    showln("tens:", by_tens(), by_tens(), by_tens())
+
+    // Function factory with arrow closure
+    add_tax = make_adder(5)
+    showln("add_tax(20) =", add_tax(20))
+}
+
+main()

@@ -1,0 +1,28 @@
+func main() {
+    // Check arguments passed after `dragon main.dgn ...`
+    // Note: argv includes the CLI arguments starting from the script invocation.
+    user = len(argv) >= 2 ? argv[len(argv) - 2] : "Guest"
+    count = len(argv) >= 1 ? (parse_int(argv[len(argv) - 1]) ?? 2) : 2
+
+    showln(`Welcome, ${user}! Printing ${count} rows:`)
+    showln(format("{:<10} {:>6} {:>10}", "ITEM", "QTY", "SUBTOTAL"))
+    showln("----------------------------")
+
+    items = [
+        { name: "Notebook", qty: count, price: 4.50 },
+        { name: "Sticker",  qty: count * 2, price: 1.25 }
+    ]
+
+    total = 0.0
+    for item in items {
+        sub = item.qty * item.price
+        total += sub
+        price_col = format("{:.2f}", sub)
+        showln(format("{:<10} {:>6} {:>10}", item.name, item.qty, price_col))
+    }
+
+    showln("----------------------------")
+    showln(format("{:<17} {:>10}", "TOTAL", format("{:.2f}", total)))
+}
+
+main()

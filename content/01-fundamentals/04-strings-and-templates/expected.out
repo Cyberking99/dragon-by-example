@@ -1,0 +1,14 @@
+Hello from Dragon (6 years strong)!
+raw pattern: \d{4}-\d{2}-\d{2}
+pi = 3.142
+right: [      42] | left: [ok      ]
+trim:        dragon-lang by example
+upper:       DRAGON-LANG BY EXAMPLE
+replace:     Dragon by example
+starts_with: True
+ends_with:   True
+contains:    True
+index_of:    12
+substring:   dragon
+words:       [dragon-lang, by, example]
+length:      22

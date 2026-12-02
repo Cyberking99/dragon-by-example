@@ -1,0 +1,44 @@
+passed = 0
+failed = 0
+
+func assert_eq(actual, expected, label = "") {
+    if actual != expected {
+        raise `${label}: expected ${expected}, got ${actual}`
+    }
+}
+
+func test(name, fn) {
+    try {
+        fn()
+        passed += 1
+        showln(`  PASS  ${name}`)
+    } catch (err) {
+        failed += 1
+        showln(`  FAIL  ${name} — ${err}`)
+    }
+}
+
+func reverse_words(s) {
+    parts = s.trim().split(" ")
+    parts.reverse()
+    return parts.join(" ")
+}
+
+func main() {
+    test("reverses words", func() {
+        assert_eq(reverse_words("hello dragon world"), "world dragon hello", "order")
+    })
+
+    test("handles extra whitespace", func() {
+        assert_eq(reverse_words("  one two  "), "two one", "trimmed")
+    })
+
+    test("arithmetic sanity", func() {
+        assert_eq(6 * 7, 42, "mul")
+    })
+
+    showln(`Results: ${passed} passed, ${failed} failed`)
+    if failed > 0 { exit(1) }
+}
+
+main()

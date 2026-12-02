@@ -1,0 +1,42 @@
+func safe_divide(a, b) {
+    try {
+        if b == 0 {
+            raise "division by zero"
+        }
+        return `${a} / ${b} = ${a / b}`
+    } catch (err) {
+        return `caught: ${err}`
+    } finally {
+        show(`[done ${a}/${b}] `)
+    }
+}
+
+func main() {
+    showln(safe_divide(12, 4))
+    showln(safe_divide(9, 0))
+
+    // Nested try/finally guarantees inner cleanup before outer catch
+    try {
+        try {
+            raise "disk full"
+        } finally {
+            show("[inner cleanup] ")
+        }
+    } catch (e) {
+        showln("outer recovered:", e)
+    }
+
+    // finally also executes on loop break/continue
+    for i in [1, 2, 3] {
+        try {
+            if i == 2 { continue }
+            if i == 3 { break }
+            show(`step=${i} `)
+        } finally {
+            show(`[fin:${i}] `)
+        }
+    }
+    showln("")
+}
+
+main()

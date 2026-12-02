@@ -1,0 +1,26 @@
+func classify(n) {
+    if n < 0 {
+        return "negative"
+    } elif n == 0 {
+        return "zero"
+    } elif n % 2 == 0 {
+        return "positive even"
+    } else {
+        return "positive odd"
+    }
+}
+
+func main() {
+    for n in [-4, 0, 7, 12] {
+        showln(`${n} -> ${classify(n)}`)
+    }
+
+    // Truthiness check
+    samples = [True, False, null, 0, 42, "", "dragon"]
+    for s in samples {
+        state = s ? "truthy" : "falsy"
+        showln(format("{:<8} is {}", str(s), state))
+    }
+}
+
+main()

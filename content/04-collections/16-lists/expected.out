@@ -1,0 +1,7 @@
+after push/insert: [rust, c, go, zig, dragon] | len: 5
+removed: c | popped: dragon | now: [rust, go, zig]
+slice(0, 2): [rust, go]
+joined:      rust -> go -> zig
+has 'rust'?  True
+sorted:   [3, 7, 19, 25, 42]
+reversed: [42, 25, 19, 7, 3]

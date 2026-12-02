@@ -1,0 +1,25 @@
+import base64
+
+func main() {
+    // Create a byte buffer from a string
+    buf = bytes("Dragon")
+    showln("initial bytes len:", buf.length, "| text:", buf.to_string())
+
+    // Append raw ASCII bytes: '!' (33)
+    buf.push(33)
+    showln("after push len:   ", buf.length, "| text:", buf.to_string())
+
+    // Construct directly from a list of byte values ("HI")
+    raw = bytes([72, 73])
+    showln("from list:        ", raw.to_string())
+
+    // Base64 encode & decode round-trip
+    secret = "Dragon v2: fast & expressive"
+    encoded = base64.encode(secret)
+    decoded = base64.decode(encoded)
+    showln("base64 encoded:   ", encoded)
+    showln("base64 decoded:   ", decoded)
+    showln("round-trip match: ", decoded == secret)
+}
+
+main()

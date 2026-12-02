@@ -1,0 +1,10 @@
+// Companion module imported by main.dgn
+const APP_VERSION = "2.0.0"
+
+func double_num(n) {
+    return n * 2
+}
+
+func banner(title) {
+    return `=== ${title.upper()} ===`
+}

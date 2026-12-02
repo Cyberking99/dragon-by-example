@@ -1,0 +1,4 @@
+[done 12/4] 12 / 4 = 3
+[done 9/0] caught: division by zero
+[inner cleanup] outer recovered: disk full
+step=1 [fin:1] [fin:2] [fin:3]

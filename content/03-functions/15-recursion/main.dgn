@@ -1,0 +1,32 @@
+func factorial(n) {
+    if n <= 1 { return 1 }
+    return n * factorial(n - 1)
+}
+
+func gcd(a, b) {
+    if b == 0 { return a }
+    return gcd(b, a % b)
+}
+
+// Memoized Fibonacci using a shared cache map
+fib_cache = {}
+func fib(n) {
+    if n <= 1 { return n }
+    key = str(n)
+    if fib_cache.contains(key) {
+        return fib_cache.get(key)
+    }
+    res = fib(n - 1) + fib(n - 2)
+    fib_cache.set(key, res)
+    return res
+}
+
+func main() {
+    showln("factorial(6) =", factorial(6))
+    showln("gcd(84, 36)  =", gcd(84, 36))
+    for n in [0, 1, 5, 10, 20, 35] {
+        showln(format("fib({:>2}) = {}", n, fib(n)))
+    }
+}
+
+main()

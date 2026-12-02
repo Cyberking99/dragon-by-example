@@ -1,0 +1,22 @@
+func greet(name, greeting = "Hello", punct = "!") {
+    return `${greeting}, ${name}${punct}`
+}
+
+func connect(host = "localhost", port = 5432, tls = False) {
+    scheme = tls ? "https" : "http"
+    return `${scheme}://${host}:${port}`
+}
+
+func main() {
+    // Positional calls with default fallbacks
+    showln(greet("Ada"))
+    showln(greet("Grace", "Welcome"))
+    showln(greet("Linus", "Hey", "."))
+
+    // Named arguments can be passed in any order
+    showln(connect())
+    showln(connect(port: 8443, tls: True, host: "api.dragon-lang.org"))
+    showln(connect(host: "127.0.0.1", port: 3000))
+}
+
+main()

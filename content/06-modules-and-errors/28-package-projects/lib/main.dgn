@@ -1,0 +1,14 @@
+import "json"
+import "file"
+
+func main() {
+    // Read our own project manifest
+    raw = file.read_all("package.json")
+    pkg = json.decode(raw)
+
+    showln(`Project: ${pkg.name} v${pkg.version}`)
+    showln(`Entry:   ${pkg.main}`)
+    showln("Launched cleanly via `dragon run`!")
+}
+
+main()

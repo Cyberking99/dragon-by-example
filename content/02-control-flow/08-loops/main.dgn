@@ -1,0 +1,39 @@
+import math
+
+func main() {
+    // 1. while loop
+    countdown = 4
+    while countdown > 0 {
+        show(`${countdown} `)
+        countdown -= 1
+    }
+    showln("liftoff!")
+
+    // 2. do ... while runs at least once
+    tries = 0
+    do {
+        tries += 1
+        showln(`attempt #${tries}`)
+    } while tries < 3
+
+    // 3. for ... in with index and value
+    langs = ["Dragon", "Rust", "Zig"]
+    for idx, lang in langs {
+        showln(`${idx}: ${lang}`)
+    }
+
+    // 4. break and continue with math.range(start, end)
+    show("evens <= 10:")
+    for n in math.range(1, 20) {
+        if n % 2 != 0 {
+            continue
+        }
+        if n > 10 {
+            break
+        }
+        show(` ${n}`)
+    }
+    showln("")
+}
+
+main()

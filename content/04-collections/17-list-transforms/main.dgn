@@ -1,0 +1,33 @@
+func main() {
+    nums = [1, 2, 3, 4, 5, 6]
+
+    doubled = nums.map((x) => x * 2)
+    evens = nums.filter((x) => x % 2 == 0)
+    product = nums.reduce((acc, x) => acc * x, 1)
+
+    showln("doubled:", doubled)
+    showln("evens:  ", evens)
+    showln("product:", product, "| sum:", nums.sum())
+    showln("first/last:", nums.first(), "/", nums.last())
+
+    // Queries: find, any, all
+    showln("first > 4:", nums.find((x) => x > 4))
+    showln("any > 5:  ", nums.any((x) => x > 5))
+    showln("all > 0:  ", nums.all((x) => x > 0))
+
+    // Structural helpers: unique, flat, zip
+    showln("unique:", [3, 1, 3, 2, 1].unique())
+    showln("flat:  ", [[1, 2], [3, 4], [5]].flat())
+    showln("zip:   ", ["a", "b", "c"].zip([10, 20, 30]))
+
+    // sort_by() sorts the list in place using a key selector
+    scores = [
+        { name: "Kai", score: 88 },
+        { name: "Ada", score: 97 },
+        { name: "Sam", score: 74 }
+    ]
+    scores.sort_by((s) => s.score)
+    showln("by score:", scores.map((s) => `${s.name}(${s.score})`).join(", "))
+}
+
+main()

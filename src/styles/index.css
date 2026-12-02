@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --surface: #faf8f5;
+  --surface-elevated: #ffffff;
+  --ink: #1f1715;
+  --muted: #5c504a;
+  --line: #e7e1da;
+  --line-strong: #d5cbc0;
+  --ember: #b91c1c;
+  --ember-hover: #991b1b;
+  --ember-soft: #fef2f2;
+  --gold: #b45309;
+  --gold-soft: #fffbeb;
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+
+  /* Code surface (warm parchment light theme) */
+  --code-bg: #faf6f0;
+  --code-header: #f2ebe1;
+  --code-border: #e5dcd0;
+  --code-gutter: #9a8d82;
+  --code-ink: #1f1715;
+
+  /* Terminal surface (always crisp dark console) */
+  --term-bg: #151417;
+  --term-header: #1e1c21;
+  --term-border: #2c2930;
+  --term-ink: #ece8e1;
+  --term-muted: #9b928b;
+
+  /* Dragon syntax tokens (Light — WCAG AA on #faf6f0) */
+  --tok-comment: #766a60;
+  --tok-keyword: #b91c1c;
+  --tok-control: #9a3412;
+  --tok-exception: #be123c;
+  --tok-operator: #854d0e;
+  --tok-string: #15803d;
+  --tok-escape: #0f766e;
+  --tok-interp: #b45309;
+  --tok-number: #a21caf;
+  --tok-boolean: #9333ea;
+  --tok-special: #b91c1c;
+  --tok-constant: #b45309;
+  --tok-builtin: #0369a1;
+  --tok-type: #7e22ce;
+  --tok-function: #1d4ed8;
+  --tok-method: #1d4ed8;
+  --tok-property: #334155;
+  --tok-punctuation: #6b5e57;
+
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+.dark {
+  --bg: #0f1012;
+  --surface: #16171b;
+  --surface-elevated: #1c1d22;
+  --ink: #f3efe9;
+  --muted: #a9a198;
+  --line: #272830;
+  --line-strong: #373945;
+  --ember: #f87171;
+  --ember-hover: #fca5a5;
+  --ember-soft: #2c1618;
+  --gold: #fbbf24;
+  --gold-soft: #282012;
+  --ok: #4ade80;
+  --ok-soft: #11241a;
+
+  /* Code surface (deep obsidian dark theme) */
+  --code-bg: #15161b;
+  --code-header: #1c1e25;
+  --code-border: #2a2c36;
+  --code-gutter: #686b7a;
+  --code-ink: #ebe7e0;
+
+  --term-bg: #0b0b0e;
+  --term-header: #14151a;
+  --term-border: #262832;
+  --term-ink: #e8e4dc;
+  --term-muted: #8c8894;
+
+  /* Dragon syntax tokens (Dark — WCAG AA on #15161b) */
+  --tok-comment: #858899;
+  --tok-keyword: #f87171;
+  --tok-control: #fb923c;
+  --tok-exception: #fb7185;
+  --tok-operator: #fbbf24;
+  --tok-string: #86efac;
+  --tok-escape: #5eead4;
+  --tok-interp: #fcd34d;
+  --tok-number: #f0abfc;
+  --tok-boolean: #c4b5fd;
+  --tok-special: #fda4af;
+  --tok-constant: #fbbf24;
+  --tok-builtin: #7dd3fc;
+  --tok-type: #d8b4fe;
+  --tok-function: #93c5fd;
+  --tok-method: #93c5fd;
+  --tok-property: #cbd5e1;
+  --tok-punctuation: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+.tok-comment     { color: var(--tok-comment); font-style: italic; }
+.tok-keyword     { color: var(--tok-keyword); font-weight: 500; }
+.tok-control     { color: var(--tok-control); font-weight: 500; }
+.tok-exception   { color: var(--tok-exception); font-weight: 500; }
+.tok-operator    { color: var(--tok-operator); }
+.tok-string      { color: var(--tok-string); }
+.tok-escape      { color: var(--tok-escape); font-weight: 500; }
+.tok-interp      { color: var(--tok-interp); font-weight: 600; }
+.tok-number      { color: var(--tok-number); }
+.tok-boolean     { color: var(--tok-boolean); font-weight: 500; }
+.tok-special     { color: var(--tok-special); font-style: italic; }
+.tok-constant    { color: var(--tok-constant); }
+.tok-builtin     { color: var(--tok-builtin); }
+.tok-type        { color: var(--tok-type); }
+.tok-function    { color: var(--tok-function); }
+.tok-method      { color: var(--tok-method); }
+.tok-property    { color: var(--tok-property); }
+.tok-punctuation { color: var(--tok-punctuation); }
+.tok-plain       { color: var(--code-ink); }

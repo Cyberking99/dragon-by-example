@@ -1,0 +1,7 @@
+x = 30 | 17 % 5 = 2
+can_edit: True
+denied:   False
+temp 28C -> warm
+name:    anonymous
+retries: 0
+flags: 5 | bit 2 set: True | xor: 5

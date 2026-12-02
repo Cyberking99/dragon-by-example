@@ -1,0 +1,24 @@
+import crypto
+import uuid
+
+func main() {
+    // Cryptographic hashing and HMAC
+    showln("sha256:", crypto.sha256("dragon"))
+    showln("hmac:  ", crypto.hmac_sha256("signing-secret", "payload"))
+
+    // Derive a 32-byte AES-256 key using PBKDF2-HMAC-SHA256
+    salt = crypto.random_bytes(16)
+    key = crypto.pbkdf2("correct-horse-battery", salt, 10000, 32)
+    showln("key bytes:", key.length)
+
+    // Authenticated AES-256-GCM encryption & decryption
+    plaintext = "Dragon secrets stay safe!"
+    sealed = crypto.aes_encrypt(plaintext, key)
+    opened = crypto.aes_decrypt(sealed, key).to_string()
+    showln("decrypted:", opened)
+
+    // Random UUID v4
+    showln("uuid v4:", uuid.v4())
+}
+
+main()

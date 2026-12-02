@@ -1,0 +1,25 @@
+augment string {
+    func shout() {
+        return this.trim().upper() + "!"
+    }
+
+    func slugify() {
+        return this.trim().lower().replace(" ", "-")
+    }
+}
+
+augment list {
+    func average() {
+        if this.length == 0 { return 0.0 }
+        return this.sum() / this.length
+    }
+}
+
+// Extension methods are immediately callable on built-in values
+title = "  Dragon by Example  "
+showln("shout:  ", title.shout())
+showln("slugify:", title.slugify())
+
+scores = [80, 92, 88, 100]
+showln("average:", scores.average())
+showln("empty:  ", [].average())

@@ -1,0 +1,22 @@
+import math
+import time
+
+func main() {
+    showln("sqrt(144) =", math.sqrt(144))
+    showln("pow(2, 10) =", math.pow(2, 10))
+    showln("floor/ceil/round:", math.floor(4.7), math.ceil(4.2), math.round(4.5))
+    showln("range(0, 5) =", math.range(0, 5))
+    showln(format("PI = {:.5f}", PI))
+
+    // Wall-clock timestamps and elapsed timing
+    start = now_ms()
+    time.sleep_ms(15)
+    elapsed = now_ms() - start
+
+    now = time.date_now()
+    showln("unix seconds:", int(time.unix()))
+    showln(`date_now: ${now.str} (year ${now.year})`)
+    showln("elapsed ms:", elapsed)
+}
+
+main()

@@ -1,0 +1,38 @@
+func compose(f, g) {
+    return (x) => f(g(x))
+}
+
+func apply_all(value, transforms) {
+    acc = value
+    for fn in transforms {
+        acc = fn(acc)
+    }
+    return acc
+}
+
+func negate(pred) {
+    return (x) => not pred(x)
+}
+
+func main() {
+    // Function composition: trim then uppercase
+    normalize = compose((s) => s.upper(), (s) => s.trim())
+    showln("normalize:", normalize("   dragon lang   "))
+
+    // Multi-step pipeline
+    slug = apply_all("  Dragon by Example!  ", [
+        (s) => s.trim(),
+        (s) => s.lower(),
+        (s) => s.replace("!", ""),
+        (s) => s.replace(" ", "-")
+    ])
+    showln("slug:     ", slug)
+
+    // Predicate combinator
+    is_even = (n) => n % 2 == 0
+    is_odd = negate(is_even)
+    nums = [1, 2, 3, 4, 5, 6]
+    showln("odds:     ", nums.filter(is_odd))
+}
+
+main()

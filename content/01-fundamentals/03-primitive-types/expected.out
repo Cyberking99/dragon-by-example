@@ -1,0 +1,8 @@
+types: int number string bool null
+int("128") = 128
+int(9.9) = 9
+float("2.5") = 2.5
+str(42) + "!" = 42!
+parse_int("007") = 7
+parse_float("6.28") = 6.28
+ord('A') = 65 | chr(code + 2) = C

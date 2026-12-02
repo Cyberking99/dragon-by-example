@@ -1,0 +1,4 @@
+GET /hello status: 200
+GET /hello body: Hello from Dragon HTTP!
+POST /echo status: 201
+POST /echo body: echo:ping-dragon

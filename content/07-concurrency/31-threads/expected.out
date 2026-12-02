@@ -1,0 +1,5 @@
+Spawning 3 workers...
+worker 3 done (after 0.03s)
+worker 1 done (after 0.05s)
+worker 2 done (after 0.08s)
+All workers finished.

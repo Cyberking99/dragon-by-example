@@ -1,0 +1,4 @@
+  PASS  reverses words
+  PASS  handles extra whitespace
+  PASS  arithmetic sanity
+Results: 3 passed, 0 failed

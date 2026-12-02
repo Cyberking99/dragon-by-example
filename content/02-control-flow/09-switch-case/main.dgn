@@ -1,0 +1,38 @@
+func describe_day(day) {
+    switch day {
+        case "Sat":
+            return "weekend (Saturday)"
+        case "Sun":
+            return "weekend (Sunday)"
+        case "Fri":
+            return "almost weekend!"
+        default:
+            return "weekday"
+    }
+}
+
+func http_label(code) {
+    switch code {
+        case 200:
+            return "OK"
+        case 201:
+            return "Created"
+        case 404:
+            return "Not Found"
+        case 500:
+            return "Internal Server Error"
+        default:
+            return "Other"
+    }
+}
+
+func main() {
+    for d in ["Mon", "Fri", "Sat", "Sun"] {
+        showln(`${d}: ${describe_day(d)}`)
+    }
+    for code in [200, 404, 503] {
+        showln(`${code} -> ${http_label(code)}`)
+    }
+}
+
+main()

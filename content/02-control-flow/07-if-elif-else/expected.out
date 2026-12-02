@@ -1,0 +1,11 @@
+-4 -> negative
+0 -> zero
+7 -> positive odd
+12 -> positive even
+True     is truthy
+False    is falsy
+null     is falsy
+0        is falsy
+42       is truthy
+         is falsy
+dragon   is truthy

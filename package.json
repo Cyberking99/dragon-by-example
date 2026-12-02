@@ -1,0 +1,31 @@
+{
+  "name": "dragon-by-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Learn the Dragon programming language through annotated, CLI-verified examples.",
+  "scripts": {
+    "build:content": "node scripts/build-content.mjs",
+    "verify:examples": "node scripts/verify-examples.mjs",
+    "verify:update": "node scripts/verify-examples.mjs --update",
+    "dev": "npm run build:content && vite",
+    "build": "npm run build:content && tsc -b && vite build && cp dist/index.html dist/404.html",
+    "preview": "vite preview",
+    "test:highlight": "node --experimental-strip-types --test src/lib/dragonHighlight.test.mjs src/lib/markdown.test.mjs",
+    "test": "npm run build:content && npm run test:highlight && npm run verify:examples && npm run build"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

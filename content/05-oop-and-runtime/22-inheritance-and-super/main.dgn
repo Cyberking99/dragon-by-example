@@ -1,0 +1,47 @@
+import math
+
+class Shape {
+    func init(name) {
+        this.name = name
+    }
+
+    func area() {
+        return 0.0
+    }
+
+    func describe() {
+        return format("{:<10} area = {:.2f}", this.name, this.area())
+    }
+}
+
+class Rectangle extends Shape {
+    func init(width, height) {
+        super.init("Rectangle")
+        this.width = width
+        this.height = height
+    }
+
+    func area() {
+        return this.width * this.height
+    }
+}
+
+class Circle extends Shape {
+    func init(radius) {
+        super.init("Circle")
+        this.radius = radius
+    }
+
+    func area() {
+        return PI * this.radius * this.radius
+    }
+}
+
+func main() {
+    shapes = [new Rectangle(4, 6), new Circle(3), new Rectangle(2.5, 8)]
+    for s in shapes {
+        showln(s.describe())
+    }
+}
+
+main()

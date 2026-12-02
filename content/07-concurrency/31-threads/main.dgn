@@ -1,0 +1,19 @@
+import "thread"
+
+func worker(id, delay_sec) {
+    sleep(delay_sec)
+    showln(`worker ${id} done (after ${delay_sec}s)`)
+}
+
+func main() {
+    showln("Spawning 3 workers...")
+    thread.spawn(worker, [1, 0.05])
+    thread.spawn(worker, [2, 0.08])
+    thread.spawn(worker, [3, 0.03])
+
+    // Wait briefly so all spawned workers finish before main exits
+    sleep(0.25)
+    showln("All workers finished.")
+}
+
+main()

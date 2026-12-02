@@ -1,0 +1,12 @@
+{
+  "name": "scratchpad",
+  "package": "com.example.scratchpad",
+  "platforms": ["linux", "windows"],
+  "runtime": "app",
+  "main": "lib/main.dgn",
+  "linux": {
+    "title": "Dragon Scratchpad",
+    "width": 960,
+    "height": 640
+  }
+}

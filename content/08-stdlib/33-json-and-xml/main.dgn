@@ -1,0 +1,29 @@
+import json
+import xml
+
+func main() {
+    // 1. JSON encode & decode
+    payload = {
+        app: "DragonMark",
+        targets: ["linux", "windows", "android", "ios"],
+        stable: True
+    }
+    encoded = json_compact(payload)
+    decoded = json.decode(encoded)
+    showln("json app:    ", decoded.app)
+    showln("json targets:", decoded.targets.join(", "))
+    showln("json stable: ", decoded.stable)
+
+    // 2. XML parsing and querying
+    doc_src = "<catalog><book id='b1'><title>Dragon Guide</title></book><book id='b2'><title>Systems in Dragon</title></book></catalog>"
+    root = xml.parse(doc_src)
+    books = xml.find_all(root, "book")
+    showln("xml root:", root.tag, "| books:", len(books))
+    for b in books {
+        id = xml.attr(b, "id")
+        title_node = xml.find(b, "title")
+        showln(`  [${id}] ${title_node.text}`)
+    }
+}
+
+main()

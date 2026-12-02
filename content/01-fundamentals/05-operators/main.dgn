@@ -1,0 +1,30 @@
+func main() {
+    // Arithmetic & compound assignment
+    x = 10
+    x += 5
+    x *= 2
+    showln("x =", x, "| 17 % 5 =", 17 % 5)
+
+    // Logical word operators
+    is_admin = False
+    is_owner = True
+    showln("can_edit:", is_admin or is_owner)
+    showln("denied:  ", not is_admin and not is_owner)
+
+    // Ternary expression
+    temp = 28
+    label = temp >= 30 ? "hot" : temp >= 20 ? "warm" : "cool"
+    showln(`temp ${temp}C -> ${label}`)
+
+    // Null coalescing (??) only falls back on null — NOT on 0 or False
+    nickname = null
+    retries = 0
+    showln("name:   ", nickname ?? "anonymous")
+    showln("retries:", retries ?? 5)
+
+    // Bitwise operators
+    flags = (1 << 0) | (1 << 2)
+    showln("flags:", flags, "| bit 2 set:", (flags & 4) != 0, "| xor:", 6 ^ 3)
+}
+
+main()

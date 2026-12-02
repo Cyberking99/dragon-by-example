@@ -1,0 +1,37 @@
+func main() {
+    profile = {
+        name: "Ada Lovelace",
+        role: "Mathematician",
+        born: 1815
+    }
+
+    // Dot access and method updates
+    showln(`${profile.name} (${profile.born}) — ${profile.role}`)
+    profile.set("language", "Analytical Engine")
+    profile["verified"] = True
+
+    showln("has role?", profile.contains("role"), "| length:", profile.length)
+    showln("missing fallback:", profile.get("email") ?? "none")
+
+    // Deterministic output by sorting keys
+    ks = profile.keys()
+    ks.sort()
+    showln("entries:")
+    for k in ks {
+        showln(`  ${k}: ${profile.get(k)}`)
+    }
+
+    // Counting word frequencies with hashmap()
+    counts = hashmap()
+    for word in ["dragon", "rust", "dragon", "zig", "dragon", "rust"] {
+        prev = counts.get(word) ?? 0
+        counts.set(word, prev + 1)
+    }
+    words = counts.keys()
+    words.sort()
+    for w in words {
+        showln(`count[${w}] = ${counts.get(w)}`)
+    }
+}
+
+main()

@@ -1,0 +1,12 @@
+Dragon bare-metal shell (RISC-V 64 / x86-64 / AArch64)
+dragon> help
+commands: help | uptime | fib <n> | bg <n> | ps | halt
+dragon> uptime
+142 ms since boot
+dragon> fib 10
+55
+dragon> bg 15
+started task #2
+[job] fib(15) = 610
+dragon> halt
+halting CPU...

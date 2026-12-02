@@ -1,0 +1,32 @@
+import file
+import path
+import os
+
+func main() {
+    // Cross-platform path manipulation
+    p = path.join("notes", "todo.md")
+    showln("joined:", p)
+    showln(`parts: dir=${path.dirname(p)} base=${path.basename(p)} ext=${path.extname(p)}`)
+
+    // Create directory, write, append, read, and clean up
+    file.mkdir("notes")
+    file.write(p, "Hello Dragon\n")
+    file.append(p, "Second line\n")
+    showln("exists after write:", file.exists(p))
+
+    lines = file.read_all(p).trim().split("\n")
+    for i, line in lines {
+        showln(`line ${i + 1}: ${line}`)
+    }
+
+    file.delete(p)
+    file.rmdir("notes")
+    showln("exists after delete:", file.exists(p))
+
+    // Environment variables and host info
+    os.setenv("DRAGON_DEMO", "enabled")
+    showln("env DRAGON_DEMO:", os.getenv("DRAGON_DEMO"))
+    showln(`host: ${os.family()} / ${os.arch()}`)
+}
+
+main()

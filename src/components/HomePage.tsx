@@ -1,4 +1,4 @@
-import { ArrowRight, Check, CheckCircle2, Flame, Terminal } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Download, Flame, Terminal } from 'lucide-react';
 import { CHAPTERS, SECTIONS } from '../generated/chapters';
 
 interface HomePageProps {
@@ -47,6 +47,14 @@ export function HomePage({ completed }: HomePageProps) {
                 : 'Start with 01 Hello World'}
             </span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+
+          <a
+            href="#/install"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--bg)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ember)]/50 hover:text-[var(--ember)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ember)]"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>Install Dragon</span>
           </a>
 
           <div className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 font-mono text-xs text-[var(--muted)]">

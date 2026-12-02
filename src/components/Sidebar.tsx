@@ -1,16 +1,16 @@
 import { useEffect } from 'react';
-import { BookOpen, Check, X } from 'lucide-react';
+import { BookOpen, Check, Download, X } from 'lucide-react';
 import { CHAPTERS, SECTIONS } from '../generated/chapters';
 
 interface SidebarProps {
-  activeSlug: string | null;
+  activeView: string;
   completed: Set<string>;
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }
 
 export function Sidebar({
-  activeSlug,
+  activeView,
   completed,
   mobileOpen,
   onCloseMobile,
@@ -28,20 +28,37 @@ export function Sidebar({
 
   const navContent = (
     <nav aria-label="Chapters" className="flex h-full flex-col">
-      {/* Progress card */}
+      {/* Top navigation & progress card */}
       <div className="border-b border-[var(--line)] px-4 py-3.5">
-        <a
-          href="#/"
-          onClick={onCloseMobile}
-          className={`mb-3 flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ember)] ${
-            activeSlug === null
-              ? 'bg-[var(--ember-soft)] text-[var(--ember)]'
-              : 'text-[var(--ink)] hover:bg-[var(--surface)]'
-          }`}
-        >
-          <BookOpen className="h-4 w-4" aria-hidden="true" />
-          <span>Overview & Index</span>
-        </a>
+        <div className="mb-3 space-y-0.5">
+          <a
+            href="#/"
+            onClick={onCloseMobile}
+            aria-current={activeView === 'home' ? 'page' : undefined}
+            className={`flex min-h-9 items-center gap-2 rounded-lg px-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ember)] ${
+              activeView === 'home'
+                ? 'bg-[var(--ember-soft)] text-[var(--ember)]'
+                : 'text-[var(--ink)] hover:bg-[var(--surface)]'
+            }`}
+          >
+            <BookOpen className="h-4 w-4" aria-hidden="true" />
+            <span>Overview & Index</span>
+          </a>
+
+          <a
+            href="#/install"
+            onClick={onCloseMobile}
+            aria-current={activeView === 'install' ? 'page' : undefined}
+            className={`flex min-h-9 items-center gap-2 rounded-lg px-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ember)] ${
+              activeView === 'install'
+                ? 'bg-[var(--ember-soft)] text-[var(--ember)]'
+                : 'text-[var(--ink)] hover:bg-[var(--surface)]'
+            }`}
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>Installation Guide</span>
+          </a>
+        </div>
 
         <div className="flex items-center justify-between text-xs text-[var(--muted)]">
           <span>Your progress</span>
@@ -74,7 +91,7 @@ export function Sidebar({
               </h2>
               <ul className="space-y-0.5">
                 {items.map((ch) => {
-                  const isActive = ch.slug === activeSlug;
+                  const isActive = ch.slug === activeView;
                   const isDone = completed.has(ch.slug);
                   return (
                     <li key={ch.slug}>

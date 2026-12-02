@@ -1,4 +1,4 @@
-import { ExternalLink, Menu, Moon, Search, Sun } from 'lucide-react';
+import { Download, ExternalLink, Menu, Moon, Search, Sun } from 'lucide-react';
 
 interface HeaderProps {
   dark: boolean;
@@ -78,6 +78,14 @@ export function Header({
               <Moon className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
             )}
           </button>
+
+          <a
+            href="#/install"
+            className="hidden h-10 items-center gap-1.5 rounded-xl border border-[var(--line)] px-3 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--ember)]/40 hover:text-[var(--ember)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ember)] md:inline-flex"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Install</span>
+          </a>
 
           <a
             href="https://github.com/aaveshdev/dragon"

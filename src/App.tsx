@@ -4,18 +4,27 @@ import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { HomePage } from './components/HomePage';
 import { ChapterPage } from './components/ChapterPage';
+import { InstallPage } from './components/InstallPage';
 import { SearchModal } from './components/SearchModal';
 
 const THEME_KEY = 'dragon-by-example-theme';
 const PROGRESS_KEY = 'dragon-by-example-completed';
 
-function parseSlugFromHash(): string | null {
+type Route =
+  | { kind: 'home' }
+  | { kind: 'install' }
+  | { kind: 'chapter'; slug: string };
+
+function parseRouteFromHash(): Route {
   const raw = window.location.hash.replace(/^#\/?/, '');
+  if (raw === 'install' || raw === 'install/') {
+    return { kind: 'install' };
+  }
   const match = raw.match(/^examples\/([a-z0-9-]+)\/?$/);
   if (match && CHAPTER_BY_SLUG[match[1]]) {
-    return match[1];
+    return { kind: 'chapter', slug: match[1] };
   }
-  return null;
+  return { kind: 'home' };
 }
 
 function loadCompleted(): Set<string> {
@@ -33,7 +42,7 @@ function loadCompleted(): Set<string> {
 }
 
 export default function App() {
-  const [slug, setSlug] = useState<string | null>(() => parseSlugFromHash());
+  const [route, setRoute] = useState<Route>(() => parseRouteFromHash());
   const [dark, setDark] = useState<boolean>(() =>
     document.documentElement.classList.contains('dark')
   );
@@ -41,10 +50,12 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [completed, setCompleted] = useState<Set<string>>(() => loadCompleted());
 
+  const slug = route.kind === 'chapter' ? route.slug : null;
+
   // Sync route on hash change
   useEffect(() => {
     const onHash = () => {
-      setSlug(parseSlugFromHash());
+      setRoute(parseRouteFromHash());
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('hashchange', onHash);
@@ -53,11 +64,17 @@ export default function App() {
 
   // Update document title
   useEffect(() => {
-    const ch = slug ? CHAPTER_BY_SLUG[slug] : null;
-    document.title = ch
-      ? `${String(ch.order).padStart(2, '0')} ${ch.title} — Dragon by Example`
-      : 'Dragon by Example';
-  }, [slug]);
+    if (route.kind === 'install') {
+      document.title = 'Installing Dragon — Dragon by Example';
+    } else if (route.kind === 'chapter') {
+      const ch = CHAPTER_BY_SLUG[route.slug];
+      document.title = ch
+        ? `${String(ch.order).padStart(2, '0')} ${ch.title} — Dragon by Example`
+        : 'Dragon by Example';
+    } else {
+      document.title = 'Dragon by Example';
+    }
+  }, [route]);
 
   const toggleTheme = useCallback(() => {
     setDark((prev) => {
@@ -134,14 +151,16 @@ export default function App() {
 
       <div className="mx-auto flex max-w-[1440px]">
         <Sidebar
-          activeSlug={slug}
+          activeView={route.kind === 'install' ? 'install' : route.kind === 'chapter' ? route.slug : 'home'}
           completed={completed}
           mobileOpen={mobileMenuOpen}
           onCloseMobile={() => setMobileMenuOpen(false)}
         />
 
         <main className="min-w-0 flex-1 pb-16">
-          {activeChapter ? (
+          {route.kind === 'install' ? (
+            <InstallPage />
+          ) : activeChapter ? (
             <ChapterPage
               chapter={activeChapter}
               isCompleted={completed.has(activeChapter.slug)}
